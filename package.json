@@ -1,0 +1,11 @@
+{
+  "name": "gem-chip-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild ui/app.js --bundle --format=iife --target=es2022 --charset=utf8 --outfile=assets/gem-lab.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,4 +1,4 @@
-window.foundationLessons = [
+export const foundationLessons = [
   {
     id: "first-bit",
     title: "点亮第一盏灯",

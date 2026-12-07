@@ -1,4 +1,4 @@
-window.assemblySteps = {
+export const assemblySteps = {
   'rv-read-addi': {
     prior: '你用程序计数器找过下一条指令，也用一排开关写过由 0 和 1 组成的数。',
     next: '把长串 0 和 1 换成更短的写法，再从取到的指令中找到一个指定的数。',

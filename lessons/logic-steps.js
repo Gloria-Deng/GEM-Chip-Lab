@@ -1,4 +1,4 @@
-window.logicSteps = {
+export const logicSteps = {
   inverter: {
     prior: "刚才让灯 Y 跟随开关 A。拨 A，确认 Y 也跟着变。",
     next: "现在在开关和灯中间加一个非门。灯改为读取门送出的值。",

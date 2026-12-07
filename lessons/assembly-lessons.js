@@ -1,4 +1,4 @@
-window.assemblyLessons = [
+export const assemblyLessons = [
   {
     id: 'rv-read-addi',
     title: '读出第一条机器码',
