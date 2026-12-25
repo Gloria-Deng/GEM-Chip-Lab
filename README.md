@@ -1,60 +1,66 @@
-# GEM芯实验室
+<p align="right">
+  <a href="README_zh.md">
+    <img src="https://img.shields.io/badge/Language-%E4%B8%AD%E6%96%87-blue?style=for-the-badge" alt="Switch to Chinese">
+  </a>
+</p>
 
-GEM芯实验室是一套可以离线使用的中文数字电路与 RISC-V 互动课程。从点亮一盏灯开始，逐步接出加法器、编写汇编程序，再逐拍观察指令如何通过五级流水线。
+# GEM Chip Lab
 
-**[在线体验 GEM芯实验室](https://gloria-deng.github.io/GEM-Chip-Lab/)** · [进入自由沙盒](https://gloria-deng.github.io/GEM-Chip-Lab/#sandbox) · [下载离线版](https://github.com/Gloria-Deng/GEM-Chip-Lab/archive/refs/heads/main.zip)
+GEM Chip Lab is an offline-ready Chinese interactive course for digital logic circuits and RISC-V. Starting from lighting up a single lamp, learners wire adders, write assembly programs, and watch instructions flow cycle by cycle through a five-stage pipeline.
 
-### 电路接线
+**[Try GEM Chip Lab Online](https://gloria-deng.github.io/GEM-Chip-Lab/)** · [Open Free Sandbox](https://gloria-deng.github.io/GEM-Chip-Lab/#sandbox) · [Download Offline Version](https://github.com/Gloria-Deng/GEM-Chip-Lab/archive/refs/heads/main.zip)
 
-拨动输入开关，沿着导线观察逻辑门和输出灯的变化。
+### Circuit Wiring
 
-![电路沙盒中的逻辑门、接线和输出灯](assets/screenshots/circuit.png)
+Toggle input switches and follow the wires to observe how logic gates and output lamps respond.
 
-### 五级流水线
+![Logic gates, wires, and output lamps in the circuit sandbox](assets/screenshots/circuit.png)
 
-运行一段 RISC-V 程序后，用时间表查看每条指令在哪一拍取指、执行和写回。
+### Five-Stage Pipeline
 
-![运行 RISC-V 程序后显示的五级流水线时间表](assets/screenshots/pipeline.png)
+Run a RISC-V program and inspect the timeline table to see which cycle each instruction fetches, executes, and writes back.
 
-## 离线学习
+![Five-stage pipeline timeline displayed after running a RISC-V program](assets/screenshots/pipeline.png)
 
-1. 在 GitHub 仓库首页选择 **Code → Download ZIP**，解压整个文件夹。
-2. 用 Edge 或 Chrome 打开文件夹中的 `index.html`，选择 **开始第一关**。无需安装依赖或启动服务器。
-3. 学习进度保存在当前浏览器中。更换浏览器或设备前，可在 **学习手册** 中导出进度，再到新环境导入。
+## Offline Learning
 
-## 课程内容
+1. On the GitHub repository page, select **Code → Download ZIP** and extract the entire archive.
+2. Open `index.html` in Edge or Chrome and click **Start Level 1**. No dependencies or local server are required.
+3. Progress is saved in the current browser. Before switching browsers or devices, export your progress from the **Study Guide** and import it in the new environment.
 
-| 单元 | 可以动手做什么 |
+## Course Contents
+
+| Unit | Hands-On Activities |
 | --- | --- |
-| 从灯到数字 | 拨动开关，用点卡拼出二进制数。 |
-| 组合逻辑、时钟与状态 | 拖放逻辑门并接线，搭建加法器和译码器，观察时钟与寄存器。 |
-| 第一颗处理器与 RISC-V | 从机器码读到汇编，单步运行程序，观察寄存器和内存。 |
-| 流水线、缓存与性能 | 跟随指令走过五级流水线，比较转发、分支和缓存对耗时的影响。 |
-| 走进开源处理器 | 结合 Ibex 与香山的设计，练习指令发射与按序提交。 |
+| From Lamps to Numbers | Toggle switches and compose binary numbers with dot cards. |
+| Combinational Logic, Clocks & State | Drag and wire logic gates to build adders and decoders, and observe clocks and registers. |
+| Your First Processor & RISC-V | Move from machine code to assembly, single-step programs, and inspect registers and memory. |
+| Pipeline, Cache & Performance | Trace instructions through a five-stage pipeline and compare how forwarding, branches, and caches affect cycle counts. |
+| Exploring Open-Source Processors | Practice instruction issue and in-order commit inspired by Ibex and XiangShan. |
 
-顶部的 **自由沙盒** 可直接进入电路搭建或 RISC-V 程序实验。汇编编辑器中，`Shift+Enter` 单步执行，`Ctrl+Enter` 运行到结束。
+Use **Free Sandbox** in the top bar to jump straight into circuit wiring or RISC-V assembly experiments. In the assembly editor, press `Shift+Enter` to single-step and `Ctrl+Enter` to run to completion.
 
-## 源码目录
+## Source Directory
 
-| 位置 | 内容 |
+| Location | Contents |
 | --- | --- |
-| [engine/](engine/) | RV32I 汇编与执行、逻辑门运算、流水线排程与缓存计算 |
-| [lessons/](lessons/) | 课程顺序、题目、示例、接线练习与提示 |
-| [ui/](ui/) | 学习地图、实验台、接线画布、流水线时间表与自由沙盒 |
-| [assets/](assets/) | 样式、图片、界面截图，以及供浏览器直接加载的脚本 |
-| [index.html](index.html) | 在线与离线使用同一入口 |
+| [engine/](engine/) | RV32I assembler and simulator, logic-gate evaluation, pipeline scheduling, and cache modeling |
+| [lessons/](lessons/) | Course sequence, exercises, examples, wiring labs, and hints |
+| [ui/](ui/) | Learning map, workbench, wiring canvas, pipeline timeline, and free sandbox |
+| [assets/](assets/) | Styles, images, screenshots, and browser-ready bundled scripts |
+| [index.html](index.html) | Single entry point for both online and offline use |
 
-## 修改源码
+## Modifying the Source
 
-课程从 `lessons/beginner-course.js` 组装，页面从 `ui/app.js` 启动。各模块用 `import` / `export` 声明依赖。修改 JavaScript 后，在仓库根目录执行以下命令（首次安装开发依赖时需要 Node.js 和 npm）。
+The course is assembled from `lessons/beginner-course.js` and the app launches from `ui/app.js`, with modules declaring dependencies via `import` / `export`. After editing JavaScript files, run the following commands in the repository root (Node.js and npm are required for the initial install):
 
 ```sh
 npm ci
 npm run build
 ```
 
-将源码与重新生成的 `assets/gem-lab.js` 一起提交。GitHub Pages 从 `main` 分支根目录发布。下载仓库的学习者可以直接打开 `index.html`。
+Commit both the source edits and the regenerated `assets/gem-lab.js`. GitHub Pages publishes directly from the root of the `main` branch, so learners who download the repository can open `index.html` directly.
 
-## 开源许可
+## License
 
-本项目使用 [MIT 许可证](LICENSE)。
+This project is licensed under the [MIT License](LICENSE).
